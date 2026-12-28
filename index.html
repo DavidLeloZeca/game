@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080b16">
+    <title>Pac-Man — jogo offline</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #080b16;
+            color: #f5f7ff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px 16px;
+            display: grid;
+            place-items: center;
+        }
+
+        main { width: min(100%, 520px); text-align: center; }
+
+        h1 {
+            margin: 0 0 4px;
+            color: #ffdf2b;
+            font-size: clamp(2rem, 8vw, 3rem);
+            letter-spacing: .12em;
+        }
+
+        .subtitle { margin: 0 0 18px; color: #aab3d0; }
+
+        .hud {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 0 auto 10px;
+            padding: 10px 14px;
+            border: 1px solid #293252;
+            border-radius: 12px;
+            background: #11172a;
+            font-weight: 700;
+        }
+
+        .hud span { color: #ffdf2b; }
+
+        .board {
+            width: min(100%, 420px);
+            margin: 0 auto;
+            overflow: hidden;
+            border: 3px solid #3348ed;
+            border-radius: 8px;
+            background: #05060c;
+            box-shadow: 0 0 32px #263ef266;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            image-rendering: pixelated;
+        }
+
+        .message {
+            min-height: 28px;
+            margin: 12px 0;
+            color: #ffdf2b;
+            font-weight: 700;
+        }
+
+        .actions, .directions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        button {
+            min-width: 46px;
+            min-height: 44px;
+            padding: 8px 14px;
+            border: 1px solid #465583;
+            border-radius: 10px;
+            background: #18213b;
+            color: #fff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        button:hover { background: #26345c; }
+        button:focus-visible { outline: 3px solid #ffdf2b; outline-offset: 2px; }
+        .directions { margin-top: 12px; }
+        .directions button {
+            min-width: 56px;
+            font-size: 1.25rem;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .help { margin: 16px 0 0; color: #aab3d0; font-size: .9rem; line-height: 1.6; }
+
+        @media (max-width: 420px) {
+            body { padding: 16px 10px; }
+            .hud { padding: 9px 10px; font-size: .9rem; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>PAC-MAN</h1>
+        <p class="subtitle">Apanha os pontos e foge dos fantasmas!</p>
+
+        <section class="hud" aria-label="Estado do jogo">
+            <div>Pontos: <span id="score">0</span></div>
+            <div>Vidas: <span id="lives">3</span></div>
+            <div>Recorde: <span id="best">0</span></div>
+        </section>
+
+        <div class="board">
+            <canvas id="canvas" width="420" height="460" aria-label="Labirinto do Pac-Man"></canvas>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+
+        <div class="actions">
+            <button id="pause" type="button">Pausar</button>
+            <button id="restart" type="button">Recomeçar</button>
+        </div>
+
+        <div class="directions" aria-label="Controlos táteis">
+            <button type="button" data-direction="up" aria-label="Cima">↑</button>
+            <button type="button" data-direction="left" aria-label="Esquerda">←</button>
+            <button type="button" data-direction="down" aria-label="Baixo">↓</button>
+            <button type="button" data-direction="right" aria-label="Direita">→</button>
+        </div>
+
+        <p class="help">Setas ou WASD para mover · Espaço para pausar · Enter para recomeçar<br>
+            Nos botões, mantém premido para mover e solta para parar.<br>
+            Funciona offline. Abre <code>index.html</code> ou executa <code>python3 -m http.server 8000 --bind 127.0.0.1</code> nesta pasta e visita <code>http://localhost:8000</code>.
+        </p>
+    </main>
+    <script src="game.js"></script>
+</body>
+</html>
